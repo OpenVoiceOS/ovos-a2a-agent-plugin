@@ -34,10 +34,10 @@ python3 docs/check_examples.py     # docs against the source, not in CI
 - A timeout keeps the session and the open task.
 - A refused context starts another conversation.
 - `supports_tools` stays `False`.
+- The `pytest` timeout is 600 seconds (`pyproject.toml`). The tests in `test/end2end/` turn it off.
 
 ## Rules that the workflows enforce
 
-- The `pytest` timeout is 600 seconds (`pyproject.toml`).
 - `license_check.yml` checks the licenses of the dependencies.
 - `opm-check.yml` imports the plugin from the built package.
 - Do not edit `ovos_a2a_solver/version.py` or `CHANGELOG.md` by hand. `release_workflow.yml` writes them.

@@ -17,10 +17,10 @@ The repository is `ovos-a2a-agent-plugin`. The PyPI package is `ovos-a2a-solver-
 Run this command in the environment that runs OpenVoiceOS:
 
 ```bash
-uv pip install --prerelease=allow ovos-a2a-solver-plugin "ovos-persona>=0.9.0a3"
+uv pip install --prerelease=allow ovos-a2a-solver-plugin "ovos-persona>=0.9.0a17"
 ```
 
-The command allows prereleases because the plugin has only prerelease versions. The stable `ovos-persona` does not load `opm.agents.chat` plugins.
+The command allows prereleases because the plugin has only prerelease versions. The stable `ovos-persona` does not load `opm.agents.chat` plugins. With `ovos-persona` below 0.9.0a17, the plugin gets the language in place of the session id. All sessions of one language then share one remote conversation.
 
 You also need an A2A agent that the machine can reach.
 
@@ -48,7 +48,7 @@ The default OpenVoiceOS pipeline does not contain the persona stages. [Set up a 
 |---|---|---|
 | `agent_url` | none, required | Base URL of the A2A agent. |
 | `auth_header` | none | Full value of the `Authorization` header, for example `Bearer <token>`. It goes on each request, the card request included. |
-| `timeout` | `60` | HTTP timeout in seconds. |
+| `timeout` | `60` | Seconds that the plugin waits for a connection, or for the next data from the agent. |
 | `streaming` | `false` | Speak each sentence when the agent has sent it. With `false`, the persona speaks after the agent has finished. |
 
 Write `streaming` as a JSON boolean. A string turns streaming on, and `"false"` is a string too.
@@ -77,7 +77,6 @@ The script prints the text that the agent returns. It prints `None` when no hand
 
 | Page | What you get there |
 |---|---|
-| [Documentation index](docs/index.md) | The pages in reading order. |
 | [Set up a persona](docs/persona.md) | The persona file, the pipeline stages, a test agent and `ovos-persona-server`. |
 | [Conversations and streaming](docs/conversations.md) | What the plugin sends, who keeps the history, and how streaming works. |
 | [Troubleshooting](docs/troubleshooting.md) | Log lines, their causes and a second handler for failures. |

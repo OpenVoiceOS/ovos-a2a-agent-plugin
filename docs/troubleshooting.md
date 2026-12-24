@@ -44,7 +44,7 @@ A failed question writes `A2AChatEngine: task failed:` in the log, or `A2AChatEn
 | `Network communication error fetching agent card` | The agent is down, or `agent_url` is wrong. Make sure that `<agent_url>/.well-known/agent-card.json` returns JSON. |
 | `Failed to fetch agent card from` with `(HTTP 404)` | `agent_url` has the wrong path, or the agent publishes its card at another path, for example `/.well-known/agent.json`. |
 | `no compatible transports found` | The card offers no JSON-RPC interface. The plugin uses JSON-RPC only. |
-| `Client Request timed out` | The agent takes longer than `timeout`. Increase `timeout`. |
+| `Client Request timed out` | The plugin waited longer than `timeout` seconds for a connection or for the next data from the agent. Increase `timeout`. |
 | `A2A task ended in TASK_STATE_FAILED` | The agent failed the task. The line ends with the reason of the agent. |
 
 ## Other symptoms

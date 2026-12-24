@@ -99,7 +99,7 @@ By default, the server gives its persona only the latest message. Set the enviro
 
 ## Run the plugin inside ovos-persona-server
 
-The server can also load a persona that uses this plugin. The server then identifies a caller by the OpenAI `user` field or the A2A `contextId`, in version 0.18.10a1 and later. Each identified caller gets a separate conversation with the remote agent. The callers that send no identity share one conversation. The server does not check the identity against a credential, so the identity is not an access boundary.
+The server can also load a persona that uses this plugin. The server then identifies a caller by the OpenAI `user` field or the A2A `contextId`, in version 0.18.10a1 and later. Each identified caller gets a separate conversation with the remote agent. This needs `ovos-persona` 0.9.0a17 or later. The callers that send no identity share one conversation. The server does not check the identity against a credential, so the identity is not an access boundary.
 
 ## Network
 

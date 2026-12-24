@@ -44,10 +44,11 @@ The client runs on a private thread, so you can call it from any thread.
 | Error | When |
 |---|---|
 | `a2a.client.errors.AgentCardResolutionError` | The client cannot read a valid agent card. |
-| `a2a.client.errors.A2AClientTimeoutError` | A request takes longer than `timeout`. |
+| `a2a.client.errors.A2AClientTimeoutError` | A message request waits longer than `timeout` for a connection or for the next data. A timeout of the card request raises `AgentCardResolutionError`. |
 | `a2a.client.errors.A2AClientError` | A network or HTTP failure. The two errors above are subclasses. |
 | `a2a.utils.errors.A2AError` | The base class of the errors above and of the errors of the agent. |
 | `RuntimeError` | The task of the agent fails, is rejected or is canceled. |
+| `ValueError` | The agent card offers no JSON-RPC interface. `fetch_agent_card()` does not raise it. |
 
 ## A2AChatEngine
 

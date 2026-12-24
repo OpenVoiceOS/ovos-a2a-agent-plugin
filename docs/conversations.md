@@ -24,7 +24,7 @@ The agent keeps the history and selects the language of the answer.
 
 The agent assigns an A2A `contextId`. The first message of an OpenVoiceOS session goes without one. Each later message of that session carries the value of the agent. The plugin never makes its own `contextId`.
 
-- Each OpenVoiceOS session has its own remote conversation.
+- Each OpenVoiceOS session has its own remote conversation. This needs `ovos-persona` 0.9.0a17 or later.
 - Callers that use one OpenVoiceOS session share one remote conversation.
 - Each persona keeps its own conversations.
 - The plugin keeps the values in memory. A restart starts each conversation from the beginning.
@@ -69,7 +69,7 @@ Set `"streaming": true` to speak a long answer sentence by sentence. The agent c
 With streaming on, the persona speaks each sentence when the agent has sent it. These rules apply to the other parts of a stream:
 
 - The plugin speaks a progress message of a working task only when the stream carries no other text.
-- The plugin speaks the closing message of a completed task only when the stream carries no other text.
+- The plugin speaks the closing message of a completed task only when the stream carries no text in an agent message or an artifact update. It then does not speak the progress messages.
 - The persona cannot take back a sentence that it spoke. An agent can replace an artifact with a different text. The plugin then gives the full replacement after the stream ends.
 
 ## Protocol versions and transport
