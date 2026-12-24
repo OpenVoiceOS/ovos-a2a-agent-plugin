@@ -69,7 +69,7 @@ Set `"streaming": true` to speak a long answer sentence by sentence. The agent c
 With streaming on, the persona speaks each sentence when the agent has sent it. These rules apply to the other parts of a stream:
 
 - The plugin speaks a progress message of a working task only when the stream carries no other text.
-- The plugin speaks the closing message of a completed task only when the stream carries no text in an agent message or an artifact update. It then does not speak the progress messages.
+- The plugin speaks the closing message of a completed task only when it spoke nothing else from the stream. It then does not speak the progress messages.
 - The persona cannot take back a sentence that it spoke. An agent can replace an artifact with a different text. The plugin then gives the full replacement after the stream ends.
 
 ## Protocol versions and transport
